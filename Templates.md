@@ -12,22 +12,22 @@ Usually, in here also placed template files itself in separate directory. Templa
 ## Template file
 Template file is just a usual text file with js injections. For example:
 
-`
+```
 cmake_minimum_required(VERSION 3.0)
 project ([= config.name =])
 ...
-`
+```
 
 As you can see, inline code injections are surrounded by "[=" and "=]" markers. It's same as "<?= ?>" in PHP.
 Another example:
 
-`
+```
 target_include_directories ([= config.name =] 
 [% for (let i in config.cxx.header_dirs) { %]
     "[= normalize(config.cxx.header_dirs[i]) =]"
 [% } %]
 )
-`
+```
 
 Here is example of generation list of include directories for CMake. It's combination of inline and control injections. Control injections are surrounded by "[%" and "%]". You can write something from control injections using method "print(<value>)". Also you can add your own methods in generator.js script.
 Finally, about context of template. As I mentioned before, it can be modified by generator.js, but, it's also some "default" context presented.
