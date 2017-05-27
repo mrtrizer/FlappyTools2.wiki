@@ -29,4 +29,15 @@ target_include_directories ([= config.name =]
 )
 `
 
-Here is example of generation list of include directories for CMake. It's combination of inline and control injections. Control injections are surrounded by "[%" and "%]". You can print code from control injections using method "output()"
+Here is example of generation list of include directories for CMake. It's combination of inline and control injections. Control injections are surrounded by "[%" and "%]". You can write something from control injections using method "print(<value>)". Also you can add your own methods in generator.js script.
+Finally, about context of template. As I mentioned before, it can be modified by generator.js, but, it's also some "default" context presented.
+From template file available next methods and constants:
+* projectRoot - Root of the project. It's place where placed flappy_conf folder with configuration.
+* config - Merged config of a project. It's merged from default.json + general.json + custom overrides + cli generation parameters.
+* compileDir(context, templateDir, outDir) - Method to generate folder from template folder. Usually used only in generator.js to generate main projects and submodules.
+* templatePath - Root of the template folder, absolute path.
+* modules - Compiled list of dependencies of all submodules and project.
+* outDir - Path to final project folder.
+* createSubContext - Usually used in generator.js to prepare context for submodules.
+* normalize(path) - Returns normalized absolute path to file relative to project root.
+* print(value) - Output value to output file.
