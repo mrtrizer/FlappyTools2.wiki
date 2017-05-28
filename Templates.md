@@ -45,3 +45,5 @@ From template file available next methods and constants:
 * createSubContext - Usually used in generator.js to prepare context for submodules.
 * normalize(path) - Returns normalized absolute path to file relative to project root.
 * print(value) - Output value to output file.
+* sourceList(projectRoot, sourceDirs, excludes) - Returns list of sources without excluded files. Both arguments are lists of directories or files.
+* findAllModules(context) - Returns list of all used in project modules.
