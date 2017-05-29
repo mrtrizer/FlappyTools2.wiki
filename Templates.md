@@ -47,3 +47,7 @@ From template file available next methods and constants:
 * print(value) - Output value to output file.
 * sourceList(projectRoot, sourceDirs, excludes) - Returns list of sources without excluded files. Both arguments are lists of directories or files.
 * findAllModules(context) - Returns list of all used in project modules.
+
+
+## Generator script
+...
