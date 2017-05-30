@@ -1,4 +1,6 @@
-Template is just a folder with control script and special formed prhttps://github.com/notificationsoject files. Template files have access to project configuration file and can read them to use during project generation. Configuration parameters are substituded in right places and finally you get a final project file.
+The the base of FlappyTools is a template mechanism. Templates are used to provide generator pattern of a target project and rid programmer of necessity of manually generation of project files.
+
+Any template is just a folder with control script and special formed project files. Template files have access to project configuration file and can read them to use during project generation. Configuration parameters are substituted in right places and finally you get a final project file.
 It's two kinds of templates. Project templates and FlappyTools templates. 
 
 FlappyTools templates are used to generate base for you next work. For example, when you create Unity3d project, you can choose 2d or 3d project will be created, depending of selection different configuration will be applied. Similar way you select type of project in any other IDE project wizards.
@@ -50,4 +52,24 @@ From template file available next methods and constants:
 
 
 ## Generator script
-...
+Every template surely should have a generation script. It contains entry point of project generation. It initiates compilation of templates in order to get final target projects. Also it controls module generation.
+
+Now generator.js contains only one entry point function used to generate project. In future it's planned adding of building function to be able get final binary file by only one command.
+
+Example:
+
+```
+#!/usr/bin/nodejs
+"use strict"
+
+module.exports.generate = function(context) {
+    ...
+    context.compileDir(context, templateDir, context.outDir);
+
+    for (let i in overallModules) {
+        ...
+        context.compileDir(moduleContext, moduleTemplateDir, module.outDir);
+    }
+}
+
+```
