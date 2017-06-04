@@ -41,20 +41,19 @@ From template file available next methods and constants:
 * projectRoot - Root of the project. It's place where placed flappy_conf folder with configuration.
 * config - Merged config of a project. It's merged from default.json + general.json + custom overrides + cli generation parameters.
 * compileDir(context, templateDir, outDir) - Method to generate folder from template folder. Usually used only in generator.js to generate main projects and submodules.
-* templatePath - Root of the template folder, absolute path.
-* modules - Compiled list of dependencies of all submodules and project.
-* outDir - Path to final project folder.
-* createSubContext - Usually used in generator.js to prepare context for submodules.
+* generatorPath - Root of the template folder, absolute path.
+* targetOutDir - Path to final project folder.
 * normalize(path) - Returns normalized absolute path to file relative to project root.
 * print(value) - Output value to output file.
 * sourceList(projectRoot, sourceDirs, excludes) - Returns list of sources without excluded files. Both arguments are lists of directories or files.
 * findAllModules(context) - Returns list of all used in project modules.
-
+* findFlappyScript - Returns absolute path to scripts from source folder of FlappyTools.
+* createContext - Usually used in generator.js to prepare context for submodules. Usually used with require().
 
 ## Generator script
 Every template surely should have a generation script. It contains entry point of project generation. It initiates compilation of templates in order to get final target projects. Also it controls module generation.
 
-Now generator.js contains only one entry point function used to generate project. In future it's planned adding of building function to be able get final binary file by only one command.
+The generator.js script exports two methods "build" and "generate". Both are entry points for accordingly build and generation commands. In generate method prepares contexts for templates and calls compileDir function in order to generate final files of target. Build method is called to run necessary commands to compile the build and get executable. It's always called after generate and it have access to the same context as generate method. 
 
 Example:
 
