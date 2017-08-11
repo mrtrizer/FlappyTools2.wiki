@@ -48,6 +48,7 @@ From template file available next methods and constants:
 * sourceList(projectRoot, sourceDirs, excludes) - Returns list of sources without excluded files. Both arguments are lists of directories or files.
 * findAllModules(context) - Returns list of all used in project modules.
 * findFlappyScript - Returns absolute path to scripts from source folder of FlappyTools.
+* require - Calls require() from FlappyTools2 directory.
 * createContext - Usually used in generator.js to prepare context for submodules. Usually used with require().
 
 ## Generator script
